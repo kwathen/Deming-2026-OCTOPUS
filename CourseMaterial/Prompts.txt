@@ -1,0 +1,30 @@
+First execute the Step1-CreateProject.R
+
+Prompt 1: Please review the project Example1Start I will then provide the udpates
+
+Prompt 2: ( Open BayesianNormalRegressionFunctions.R before pasting prompt)
+I would like to have the following:
+2 ISAs (2 experimental treatments), ISA 2 starts at month 6.
+Ramp up in recruitment – 5, 10, 15 patients per month for month 1, 2, 3 and after
+
+Normal endpoint
+Bayesian regression model b0 + b1*I( Treatment= Experimental)  via JAGS.  Please use the BayesianNormalRegressionFunctions.R to be called
+Priors for both ISAs: b0 ~ normal( 0, sd = 100), b1 ~ normal( 0, sd = 100), tau ~ gamma( 0.001, 0.001)
+Assume all control patients are borrowed
+Design 1)  Fixed sample size, ISA 1: 85:85, ISA2: 100:100
+Alternative Designs: 2) double sample size, 3) Same as design 1 but includes an interim analysis when half the patients have the desired follow-up
+
+For decisions use a posterior probability for decision making:
+Assume an MAV = 0
+At Interim analysis: Use a posterior probability of 0.995 or greater for early efficacy at and 0.01 or less for early futility 
+For final analysis, use 0.975 or greater for success and 0.2 or less for futility 
+Sample the chain 2000 times
+
+Simulate 10 virutal trials 
+
+scenarios:
+Null case: control and experimental have a mean of 0, SD = 10, 
+Alternative case: Control mean = 0, experimental case  has mean = 5
+
+Please provide an update outline for approval before making changes to the project. 
+After the updates create an update summary doucment that details the design and simulation chagnes as well as what files are updated. 
