@@ -252,9 +252,9 @@ lTrialDesigns[[ paste0( "cTrialDesign", nQtyDesigns )]] <- cTrialDesignTmp
 
 
 
-#Often it is good to keep the design objects for utilizing in a report
 
-save( lTrialDesigns, file="lTrialDesigns.RData")
+#Often it is good to keep the design objects for utilizing in a report
+saveRDS( lTrialDesigns, file="lTrialDesigns.Rds")
 
 # End of multiple design options - stop deleting or commenting out here if not utilizing example for multiple designs.
 

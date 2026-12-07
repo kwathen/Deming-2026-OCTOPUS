@@ -195,7 +195,7 @@ saveRDS( cTrialDesign3, file = "cTrialDesign3.Rds" )
 #Often it is good to keep the design objects for utilizing in a report
 
 lTrialDesigns <- list( cTrialDesign1 = cTrialDesign, cTrialDesign2 = cTrialDesign2, cTrialDesign3 = cTrialDesign3 )
-save( lTrialDesigns, file="lTrialDesigns.RData")
+saveRDS( lTrialDesigns, file="lTrialDesigns.Rds")
 
 # End of multiple design options - stop deleting or commenting out here if not utilizing example for multiple designs.
 
