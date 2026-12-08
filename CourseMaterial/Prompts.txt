@@ -1,14 +1,22 @@
 First execute the Step1-CreateProject.R
 
-Prompt 1: Please review the project Example1Start I will then provide the udpates
+Empty Project Prompt
+Use R and the installed OCTOPUS package to help me plan simulations for a platform clinical trial. First run OCTOPUS::WriteAIContext(path = ".") in R, then read the generated AI_CONTEXT.md and assistant instructions. Help me compare design options and gather missing statistical assumptions. Do not run simulations until I approve the plan. After you review, I will provide the details of the platform trial I want to simulate.
+
+
+
+Prompt 1
+Please review the project Example1Start I will then provide the udpates
+
 
 Prompt 2: ( Open BayesianNormalRegressionFunctions.R before pasting prompt)
+
 I would like to have the following:
 2 ISAs (2 experimental treatments), ISA 2 starts at month 6.
 Ramp up in recruitment – 5, 10, 15 patients per month for month 1, 2, 3 and after
 
 Normal endpoint
-Bayesian regression model b0 + b1*I( Treatment= Experimental)  via JAGS.  Please use the BayesianNormalRegressionFunctions.R to be called
+Bayesian regression model b0 + b1*I( Treatment= Experimental)  via JAGS.  Please use the BayesianNormalRegressionFunctions.R to be called and copy the file to the R directory
 Priors for both ISAs: b0 ~ normal( 0, sd = 100), b1 ~ normal( 0, sd = 100), tau ~ gamma( 0.001, 0.001)
 Assume all control patients are borrowed
 Design 1)  Fixed sample size, ISA 1: 85:85, ISA2: 100:100
@@ -28,3 +36,32 @@ Alternative case: Control mean = 0, experimental case  has mean = 5
 
 Please provide an update outline for approval before making changes to the project. 
 After the updates create an update summary doucment that details the design and simulation chagnes as well as what files are updated. 
+
+
+
+
+Prompt 3  - After reviewing and letting the updates get made
+Please create the simulation report using the SimulaitonReport.rmd
+
+
+Prompt 4:
+I would like the make the following updates:
+Compare no borrowing to platform with borrowing
+Bayesian regression model b0 + b1*I( Treatment= Experimental)
+Using BayesianNormalRegressionFunctionsWithISAEffect.R add an analyiss for Bayesian regression model b0 + b1*I( Treatment= Experimental) + b2*I( External Control).
+In this context, external control is a patient treated with control that is not in the ISA being analyzed. 
+Simulate patient drift  by add scenarios with drift
+Scenario 1 – Null
+Scenario 2 – Mean on Exp = 5 for both ISAs
+Scenario 3 – ISA 1: Mean on control = 0, Mean on Exp = 5
+                          ISA 2: Mean on control = 5, Mean on Exp = 5
+Scenario 4 – ISA 1: Mean on control = 0, Mean on Exp = 5
+		        ISA 2: Mean on control = 5, Mean on Exp = 10
+
+
+Please provide an update outline for approval before making changes to the project. 
+After the updates create an update summary doucment that details the design and simulation chagnes as well as what files are updated. 
+
+
+Prompt 5:
+I removed the previous results since they were preliminary.  Please launch the new simulations.  While the simulations run, please update the simulation report rmd file
